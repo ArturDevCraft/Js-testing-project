@@ -1,5 +1,5 @@
-const TOKEN = import.meta.env.TOKEN;
-
 export default class GitHubSDK {
-	constructor() {}
+	constructor() {
+		this.TOKEN = process.env.TOKEN;
+	}
 }
