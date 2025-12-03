@@ -10,9 +10,10 @@ it('test token', () => {
 it('Get user bio', () => {
 	const sdk = new GitHubSDK(user, token);
 	const nick = 'ArturDevCraft';
-	const promise = sdk.getUserInfo(nick);
+	const promise = sdk.getUser(nick);
 	expect.assertions(1);
+    
 	return promise.then((data) => {
-		expect(data.username).toBe(nick);
+		expect(data.login).toBe(nick);
 	});
 });
