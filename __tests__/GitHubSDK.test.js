@@ -7,12 +7,12 @@ it('test token', () => {
 	expect(sdk.TOKEN).toBeDefined();
 });
 
-it('Get user bio', () => {
+it('Get user', () => {
 	const sdk = new GitHubSDK(user, token);
 	const nick = 'ArturDevCraft';
 	const promise = sdk.getUser(nick);
 	expect.assertions(1);
-    
+
 	return promise.then((data) => {
 		expect(data.login).toBe(nick);
 	});
