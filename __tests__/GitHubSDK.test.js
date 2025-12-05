@@ -14,7 +14,13 @@ it('Get user', () => {
 	expect.assertions(1);
 
 	return promise.then((data) => {
-		expect(data.login).toBe(nick);
+		expect(data).toEqual(
+			expect.objectContaining({
+				id: expect.any(Number),
+				login: nick,
+				created_at: expect.any(Date),
+			})
+		);
 	});
 });
 
