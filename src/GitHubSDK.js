@@ -12,6 +12,12 @@ export default class GitHubSDK {
 		return this.query('GET', link);
 	}
 
+	getUserRepositories(username) {
+		const endpoint = `/users/${username}/repos`;
+		const link = this.url + endpoint;
+		return this.query('GET', link);
+	}
+
 	query(method, url, data = null) {
 		let body;
 		if (data) {

@@ -18,7 +18,7 @@ it('Get user', () => {
 			expect.objectContaining({
 				id: expect.any(Number),
 				login: nick,
-				created_at: expect.any(Date),
+				created_at: expect.any(String),
 			})
 		);
 	});
@@ -32,5 +32,26 @@ it("Error when user doesn't exist", () => {
 
 	return promise.catch((err) => {
 		expect(err.message).toBe('Error: 404');
+	});
+});
+
+it('Get repositories list for user', () => {
+	const sdk = new GitHubSDK(user, token);
+	const nick = 'ArturDevCraft';
+	const promise = sdk.getUserRepositories(nick);
+	expect.assertions(1);
+
+	return promise.then((data) => {
+		expect(data).toEqual(
+			expect.arrayOf(
+				expect.objectContaining({
+					id: expect.any(Number),
+					name: expect.any(String),
+					owner: expect.objectContaining({ login: nick }),
+					html_url: expect.any(String),
+					created_at: expect.any(String),
+				})
+			)
+		);
 	});
 });
