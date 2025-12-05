@@ -17,3 +17,14 @@ it('Get user', () => {
 		expect(data.login).toBe(nick);
 	});
 });
+
+it("Error when user doesn't exist", () => {
+	const sdk = new GitHubSDK(user, token);
+	const nick = 'zxczxcdsclmkmkcdskldccdskl';
+	const promise = sdk.getUser(nick);
+	expect.assertions(1);
+
+	return promise.catch((err) => {
+		expect(err.message).toBe('Error: 404');
+	});
+});
