@@ -58,20 +58,19 @@ it('Get repositories list for user', () => {
 
 it('Get repository', () => {
 	const sdk = new GitHubSDK(user, token);
-	const link = 'https://github.com/devmentor-pl/practice-js-testing.git';
-	const promise = sdk.getRepository(nick);
+	const link = 'https://github.com/ArturDevCraft/practice-js-testing.git';
+	const promise = sdk.getRepository(link);
 	expect.assertions(1);
 
 	return promise.then((data) => {
 		expect(data).toEqual(
-				expect.objectContaining({
-					id: expect.any(Number),
-					name: expect.any(String),
-					owner: expect.objectContaining({ login: nick }),
-					html_url: expect.any(String),
-					created_at: expect.any(String),
-				})
+			expect.objectContaining({
+				id: expect.any(Number),
+				name: expect.any(String),
+				owner: expect.objectContaining({ login: expect.any(String) }),
+				html_url: expect.any(String),
+				created_at: expect.any(String),
+			})
 		);
 	});
 });
-

@@ -18,6 +18,25 @@ export default class GitHubSDK {
 		return this.query('GET', link);
 	}
 
+	getRepository(link) {
+		const endpoints = this.getEndpointsFromUrl(link);
+		if (endpoints.length !== 2) {
+			throw new Error('Invalid repository link!');
+		}
+		const url = `${this.url}/repos/${endpoints[0]}/${endpoints[1]}`;
+		return this.query('GET', url);
+	}
+
+	getEndpointsFromUrl(url) {
+		const regex = /^(https?:\/\/)|(www\.)|(github\.com)|(\.git)/gi;
+		let trimmedUrl = url.replace(regex, '').trim();
+		const arr = trimmedUrl.split('/');
+		if (arr[0] === '') {
+			arr.shift();
+		}
+		return arr;
+	}
+
 	query(method, url, data = null) {
 		let body;
 		if (data) {
