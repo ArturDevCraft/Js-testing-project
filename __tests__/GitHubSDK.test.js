@@ -116,10 +116,34 @@ describe('Invitation', () => {
 					node_id: expect.any(String),
 					repository: expect.objectContaining({ id: expect.any(Number) }),
 				})
-				// ||
-				// 	expect.objectContaining({
-				// 		status: 204,
-				// 	})
+			);
+		});
+	});
+
+	it('Error when data incorrect', () => {
+		const sdk = new GitHubSDK(user, token);
+		const repository = 'fdvsvfvfdvdfsfv';
+		const guest = 'arturczerwaik-sudo';
+		const promise = sdk.sendInvitation(repository, guest);
+		expect.assertions(1);
+
+		return promise.catch((err) => {
+			expect(err.message).toBe('Error: 404');
+		});
+	});
+
+	it('Cancel an invitation', () => {
+		const sdk = new GitHubSDK(user, token);
+		const repository = 'practice-js-testing';
+		const guest = 'arturczerwaik-sudo';
+		const promise = sdk.cancelInvitation(repository, guest);
+		expect.assertions(1);
+
+		return promise.then((data) => {
+			expect(data).toEqual(
+				expect.objectContaining({
+					Status: 204,
+				})
 			);
 		});
 	});
