@@ -25,7 +25,14 @@ module.exports = {
 		],
 		// obecnie brak dodatkowych ustawień
 	},
-
+	devServer: {
+		static: [
+			{
+				directory: path.join(__dirname, 'assets'),
+				publicPath: '/assets',
+			},
+		],
+	},
 	plugins: [
 		new HtmlWebpackPlugin({
 			template: './src/index.html',
