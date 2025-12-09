@@ -104,9 +104,9 @@ describe('Repository', () => {
 describe('Invitation', () => {
 	it('Send invitation', () => {
 		const sdk = new GitHubSDK(user, token);
-		const repostiory = '';
-		const user = 'arturczerwaik-sudo';
-		const promise = sdk.sendInvitation(repository, user);
+		const repository = 'practice-js-testing';
+		const guest = 'arturczerwaik-sudo';
+		const promise = sdk.sendInvitation(repository, guest);
 		expect.assertions(1);
 
 		return promise.then((data) => {
@@ -115,10 +115,11 @@ describe('Invitation', () => {
 					id: expect.any(Number),
 					node_id: expect.any(String),
 					repository: expect.objectContaining({ id: expect.any(Number) }),
-				}) ||
-					expect.objectContaining({
-						status: 204,
-					})
+				})
+				// ||
+				// 	expect.objectContaining({
+				// 		status: 204,
+				// 	})
 			);
 		});
 	});

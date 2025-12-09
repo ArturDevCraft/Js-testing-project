@@ -21,7 +21,11 @@ export default class GitHubSDK {
 	getRepository(link) {
 		const endpoints = this.getEndpointsFromUrl(link);
 		if (endpoints.length !== 2) {
-			throw new Error('Invalid repository link!');
+			// throw new Error('Invalid repository link!');
+			return new Promise((resolve, reject) => {
+				const err = new Error('Invalid repository link!');
+				reject(err);
+			});
 		}
 		const url = `${this.url}/repos/${endpoints[0]}/${endpoints[1]}`;
 		return this.query('GET', url);
@@ -35,6 +39,12 @@ export default class GitHubSDK {
 			arr.shift();
 		}
 		return arr;
+	}
+
+	sendInvitation(repository, user) {
+		const body = { permission: 'pull' };
+		const url = `${this.url}/repos/${this.username}/${repository}/collaborators/${user}`;
+		return this.query('PUT', url, body);
 	}
 
 	query(method, url, data = null) {
