@@ -7,70 +7,119 @@ it('test token', () => {
 	expect(sdk.TOKEN).toBeDefined();
 });
 
-it('Get user', () => {
-	const sdk = new GitHubSDK(user, token);
-	const nick = 'ArturDevCraft';
-	const promise = sdk.getUser(nick);
-	expect.assertions(1);
+describe('User', () => {
+	it('Get user', () => {
+		const sdk = new GitHubSDK(user, token);
+		const nick = 'ArturDevCraft';
+		const promise = sdk.getUser(nick);
+		expect.assertions(1);
 
-	return promise.then((data) => {
-		expect(data).toEqual(
-			expect.objectContaining({
-				id: expect.any(Number),
-				login: nick,
-				created_at: expect.any(String),
-			})
-		);
+		return promise.then((data) => {
+			expect(data).toEqual(
+				expect.objectContaining({
+					id: expect.any(Number),
+					login: nick,
+					created_at: expect.any(String),
+				})
+			);
+		});
+	});
+
+	it("Error when user doesn't exist", () => {
+		const sdk = new GitHubSDK(user, token);
+		const nick = 'zxczxcdsclmkmkcdskldccdskl';
+		const promise = sdk.getUser(nick);
+		expect.assertions(1);
+
+		return promise.catch((err) => {
+			expect(err.message).toBe('Error: 404');
+		});
 	});
 });
 
-it("Error when user doesn't exist", () => {
-	const sdk = new GitHubSDK(user, token);
-	const nick = 'zxczxcdsclmkmkcdskldccdskl';
-	const promise = sdk.getUser(nick);
-	expect.assertions(1);
+describe('Repository', () => {
+	it('Get repositories list for user', () => {
+		const sdk = new GitHubSDK(user, token);
+		const nick = 'ArturDevCraft';
+		const promise = sdk.getUserRepositories(nick);
+		expect.assertions(1);
 
-	return promise.catch((err) => {
-		expect(err.message).toBe('Error: 404');
+		return promise.then((data) => {
+			expect(data).toEqual(
+				expect.arrayOf(
+					expect.objectContaining({
+						id: expect.any(Number),
+						name: expect.any(String),
+						owner: expect.objectContaining({ login: nick }),
+						html_url: expect.any(String),
+						created_at: expect.any(String),
+					})
+				)
+			);
+		});
 	});
-});
 
-it('Get repositories list for user', () => {
-	const sdk = new GitHubSDK(user, token);
-	const nick = 'ArturDevCraft';
-	const promise = sdk.getUserRepositories(nick);
-	expect.assertions(1);
+	it('Get repository', () => {
+		const sdk = new GitHubSDK(user, token);
+		const link = 'https://github.com/ArturDevCraft/practice-js-testing.git';
+		const promise = sdk.getRepository(link);
+		expect.assertions(1);
 
-	return promise.then((data) => {
-		expect(data).toEqual(
-			expect.arrayOf(
+		return promise.then((data) => {
+			expect(data).toEqual(
 				expect.objectContaining({
 					id: expect.any(Number),
 					name: expect.any(String),
-					owner: expect.objectContaining({ login: nick }),
+					owner: expect.objectContaining({ login: expect.any(String) }),
 					html_url: expect.any(String),
 					created_at: expect.any(String),
 				})
-			)
-		);
+			);
+		});
+	});
+
+	it("Error when repository doesn't exist", () => {
+		const sdk = new GitHubSDK(user, token);
+		const link = 'https://github.com/ArturDevCraft/savdfvdmklfdvlkmfdmkfv.git';
+		const promise = sdk.getRepository(link);
+		expect.assertions(1);
+
+		return promise.catch((err) => {
+			expect(err.message).toBe('Error: 404');
+		});
+	});
+
+	it('Error when link incorrect', () => {
+		const sdk = new GitHubSDK(user, token);
+		const link = 'sdfsdf';
+		const promise = sdk.getRepository(link);
+		expect.assertions(1);
+
+		return promise.catch((err) => {
+			expect(err.message).toBe('Invalid repository link!');
+		});
 	});
 });
 
-it('Get repository', () => {
-	const sdk = new GitHubSDK(user, token);
-	const link = 'https://github.com/ArturDevCraft/practice-js-testing.git';
-	const promise = sdk.getRepository(link);
-	expect.assertions(1);
+describe('Invitation', () => {
+	it('Send invitation', () => {
+		const sdk = new GitHubSDK(user, token);
+		const repostiory = '';
+		const user = 'arturczerwaik-sudo';
+		const promise = sdk.sendInvitation(repository, user);
+		expect.assertions(1);
 
-	return promise.then((data) => {
-		expect(data).toEqual(
-			expect.objectContaining({
-				id: expect.any(Number),
-				name: expect.any(String),
-				owner: expect.objectContaining({ login: expect.any(String) }),
-				html_url: expect.any(String),
-				created_at: expect.any(String),
-			})
-		);
+		return promise.then((data) => {
+			expect(data).toEqual(
+				expect.objectContaining({
+					id: expect.any(Number),
+					node_id: expect.any(String),
+					repository: expect.objectContaining({ id: expect.any(Number) }),
+				}) ||
+					expect.objectContaining({
+						status: 204,
+					})
+			);
+		});
 	});
 });
