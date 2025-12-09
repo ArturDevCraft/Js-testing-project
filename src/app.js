@@ -6,6 +6,7 @@ const github = new GitHubSDK(user, token);
 document.addEventListener('DOMContentLoaded', init);
 function init() {
 	getUser();
+	getRepositories();
 }
 
 function getUser() {
@@ -26,4 +27,31 @@ function appendUserData({ login, name, bio, avatarUrl }) {
 	img.src = avatarUrl;
 	title.innerText = `${name} (${login})`;
 	profileBio.innerText = bio;
+}
+
+function getRepositories() {
+	github.getUserRepositories(user).then((data) => {
+		appendRepositoryList(data);
+	});
+}
+
+function appendRepositoryList(data) {
+	const repoListParent = document.querySelector('.repo-list--prototype');
+	const repoListItem = repoListParent.querySelector('.repo-list__item');
+
+	data.forEach((repo) => {
+		const newRepoListItem = repoListItem.cloneNode(true);
+		repoListParent.appendChild(newRepoListItem);
+		newRepoListItem.classList.remove('repo-list--prototype');
+
+		const link = newRepoListItem.querySelector('.repo-list__link');
+		const repoName = newRepoListItem.querySelector('.repo-list__name');
+		const repoDescription = newRepoListItem.querySelector(
+			'.repo-list__description'
+		);
+
+		link.href = repo.html_url;
+		repoName.innerText = repo.name;
+		repoDescription.innerText = repo.description;
+	});
 }
