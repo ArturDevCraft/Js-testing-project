@@ -47,6 +47,11 @@ export default class GitHubSDK {
 		return this.query('PUT', url, body);
 	}
 
+	cancelInvitation(repository, user) {
+		const url = `${this.url}/repos/${this.username}/${repository}/collaborators/${user}`;
+		return this.query('DELETE', url);
+	}
+
 	query(method, url, data = null) {
 		let body;
 		if (data) {
@@ -64,6 +69,10 @@ export default class GitHubSDK {
 		return fetch(url, options).then((resp) => {
 			if (!resp.ok) {
 				throw new Error('Error: ' + resp.status);
+			}
+
+			if (resp.status === 204) {
+				return resp;
 			}
 			return resp.json();
 		});
