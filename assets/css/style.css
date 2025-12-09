@@ -101,3 +101,7 @@ body {
 	border-radius: 2em;
 	border: 1px solid #e1e4e8;
 }
+
+.repo-list__item--prototype {
+	display: none;
+}

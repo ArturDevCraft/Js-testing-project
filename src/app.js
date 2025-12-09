@@ -36,13 +36,15 @@ function getRepositories() {
 }
 
 function appendRepositoryList(data) {
-	const repoListParent = document.querySelector('.repo-list--prototype');
-	const repoListItem = repoListParent.querySelector('.repo-list__item');
+	const repoListParent = document.querySelector('.repo-list');
+	const repoListItem = repoListParent.querySelector(
+		'.repo-list__item--prototype'
+	);
 
 	data.forEach((repo) => {
 		const newRepoListItem = repoListItem.cloneNode(true);
 		repoListParent.appendChild(newRepoListItem);
-		newRepoListItem.classList.remove('repo-list--prototype');
+		newRepoListItem.classList.remove('repo-list__item--prototype');
 
 		const link = newRepoListItem.querySelector('.repo-list__link');
 		const repoName = newRepoListItem.querySelector('.repo-list__name');
