@@ -4,7 +4,10 @@ const Dotenv = require('dotenv-webpack');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 
 module.exports = {
-	entry: './src/GitHubSDK.js',
+	entry: {
+		GitHubSDK: './src/GitHubSDK.js',
+		app: './src/app.js',
+	},
 	// definiuję plik wejściowy
 
 	output: {
