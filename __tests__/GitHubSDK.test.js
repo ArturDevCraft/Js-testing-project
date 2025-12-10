@@ -107,26 +107,17 @@ describe('Invitation', () => {
 		const repository = 'practice-js-testing';
 		const guest = 'arturczerwaik-sudo';
 		const promise = sdk.sendInvitation(repository, guest);
-		expect.assertions(2);
-
+		expect.assertions(1);
+		sdk.cancelInvitation(repository, guest);
 		return promise.then((data) => {
-			try {
-				//if invitation doesn't existed before
-				expect(data).toEqual(
-					expect.objectContaining({
-						id: expect.any(Number),
-						node_id: expect.any(String),
-						repository: expect.objectContaining({ id: expect.any(Number) }),
-					})
-				);
-			} catch (err) {
-				//if invitation exists
-				expect(data).toEqual(
-					expect.objectContaining({
-						status: 204,
-					})
-				);
-			}
+			//if invitation doesn't existed before
+			expect(data).toEqual(
+				expect.objectContaining({
+					id: expect.any(Number),
+					node_id: expect.any(String),
+					repository: expect.objectContaining({ id: expect.any(Number) }),
+				})
+			);
 		});
 	});
 
