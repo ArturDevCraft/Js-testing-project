@@ -102,13 +102,13 @@ describe('Repository', () => {
 });
 
 describe('Invitation', () => {
-	it('Send invitation', () => {
+	it('Send invitation', async () => {
 		const sdk = new GitHubSDK(user, token);
 		const repository = 'practice-js-testing';
 		const guest = 'arturczerwaik-sudo';
+		await sdk.cancelInvitation(repository, guest);
 		const promise = sdk.sendInvitation(repository, guest);
 		expect.assertions(1);
-		sdk.cancelInvitation(repository, guest);
 		return promise.then((data) => {
 			//if invitation doesn't existed before
 			expect(data).toEqual(
